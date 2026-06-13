@@ -1,0 +1,15 @@
+AGENTS.md
+
+.obsidian/
+
+.antigravityignore
+
+node_modules/
+
+# apps/
+# biome.json
+# bun.lock
+# package.json
+# tsconfig.json
+.vscode/
+# packages/

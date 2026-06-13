@@ -1,0 +1,89 @@
+erDiagram
+    roles {
+        integer id PK "autoIncrement"
+        text name UK "notNull"
+        text created_at "default: CURRENT_TIMESTAMP"
+    }
+
+    permissions {
+        integer id PK "autoIncrement"
+        text name UK "notNull"
+        text description
+        text created_at "default: CURRENT_TIMESTAMP"
+    }
+
+    role_permissions {
+        integer role_id PK, FK "notNull, cascade"
+        integer permission_id PK, FK "notNull, cascade"
+    }
+
+    users {
+        text id PK "randomUUID"
+        text email UK "notNull"
+        text password_hash "notNull"
+        integer role_id FK "notNull"
+        text full_name "notNull"
+        text created_at "default: CURRENT_TIMESTAMP"
+        text updated_at "default: CURRENT_TIMESTAMP"
+    }
+
+    academic_years {
+        integer id PK "autoIncrement"
+        text name "notNull"
+        boolean is_active "default: false"
+        text created_at "default: CURRENT_TIMESTAMP"
+    }
+
+    classes {
+        integer id PK "autoIncrement"
+        text name "notNull"
+        text guardian_teacher_id FK "set null"
+        text created_at "default: CURRENT_TIMESTAMP"
+    }
+
+    students {
+        text id PK "randomUUID"
+        text parent_id FK "set null"
+        integer current_class_id FK "set null"
+        text nisn UK "notNull"
+        text full_name "notNull"
+        text qr_code_string UK "notNull"
+        text status "enum: AKTIF, LULUS, PINDAH, KELUAR, NONAKTIF, default: AKTIF"
+        text created_at "default: CURRENT_TIMESTAMP"
+        text updated_at "default: CURRENT_TIMESTAMP"
+    }
+
+    attendances {
+        integer id PK "autoIncrement"
+        text student_id FK "notNull, cascade"
+        integer class_id FK "notNull"
+        integer academic_year_id FK "notNull"
+        text date "notNull"
+        text check_in_time
+        text check_out_time
+        text status "enum: HADIR, SAKIT, IZIN, ALPA, DISPENSASI, default: HADIR"
+        text created_at "default: CURRENT_TIMESTAMP"
+    }
+
+    permits {
+        text id PK "randomUUID"
+        text student_id FK "notNull, cascade"
+        text permit_type "enum: SAKIT, IZIN, DISPENSASI, notNull"
+        text reason "notNull"
+        text attachment_url
+        text status "enum: PENDING, APPROVED, REJECTED, default: PENDING"
+        text request_date "notNull"
+        text created_at "default: CURRENT_TIMESTAMP"
+        text updated_at "default: CURRENT_TIMESTAMP"
+    }
+
+    roles ||--o{ role_permissions : "defines"
+    permissions ||--o{ role_permissions : "defines"
+    roles ||--o{ users : "assigned_to"
+    users ||--o{ classes : "guardian_of"
+    users ||--o{ students : "parent_of"
+    classes ||--o{ students : "contains"
+    students ||--o{ attendances : "has"
+    classes ||--o{ attendances : "records"
+    academic_years ||--o{ attendances : "records"
+    students ||--o{ permits : "requests"

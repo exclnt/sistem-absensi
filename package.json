@@ -1,0 +1,26 @@
+{
+  "name": "sistem-absensi",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@biomejs/biome": "2.5.0",
+    "@types/bun": "latest",
+    "concurrently": "^10.0.3"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "lint:fix": "biome check . --write",
+    "format": "biome format . --write",
+    "dev:api": "bun run --cwd ./apps/api dev",
+    "dev:web": "bun run --cwd ./apps/web dev",
+    "dev:mobile": "bun run --cwd ./apps/mobile dev",
+    "dev:core": "concurrently -c \"cyan,magenta\" -n \"API,WEB\" \"bun run dev:api\" \"bun run dev:web\""
+  }
+}
