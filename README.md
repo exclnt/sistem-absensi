@@ -10,8 +10,3 @@ Repositori ini berisi *source code* untuk **SIABSEN**, sebuah sistem manajemen a
 
 ---
 
-## Pemberitahuan Hukum (Legal Notice)
-
-**Hak Cipta © 2026 Eko Ramadani. All Rights Reserved.**
-
-Perangkat lunak ini bersifat tertutup (*Proprietary and Confidential*). Repositori ini tidak menggunakan lisensi *open-source*. Anda **tidak diperkenankan** untuk menyalin, mendistribusikan, memodifikasi, mengeksploitasi, atau menggunakan kode di dalam repositori ini untuk tujuan apa pun tanpa izin tertulis dari pemilik hak cipta.
